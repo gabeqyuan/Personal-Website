@@ -16,7 +16,7 @@
   gap: .5rem;
   padding: 0 .95rem;
   min-width: 2.75rem;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   font-weight: 600;
   color: var(--accent);
   border: 1px solid var(--line);
@@ -87,7 +87,7 @@
 }
 @media (max-width: 40rem) {
   .appearance-controls { gap: 0; }
-  .picker summary { padding: 0; border-color: transparent; }
+  .picker summary { min-height: 2.75rem; padding: 0; border-color: transparent; }
   .picker summary span { display: none; }
 }
 @media (max-width: 27rem) {

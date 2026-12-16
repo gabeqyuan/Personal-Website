@@ -1,7 +1,7 @@
 :root {
   --display: 'Newsreader', Georgia, serif;
   --gutter: clamp(1.25rem, 5vw, 7rem);
-  --header-height: clamp(5rem, 6.6vw, 7rem);
+  --header-height: clamp(3.5rem, 7.5svh, 5.5rem);
   --on-accent: #fff;
 }
 
@@ -48,7 +48,7 @@
 
 html:has(.site[data-mode="dark"]) { color-scheme: dark; }
 body {
-  font: 450 clamp(1.0625rem, 1.24vw, 1.3125rem)/1.55 'DM Sans', system-ui, sans-serif;
+  font: 450 clamp(1.0625rem, 1.22vw, 1.3125rem)/1.5 var(--display);
   -webkit-font-smoothing: antialiased;
 }
 .site {
@@ -102,7 +102,7 @@ main:focus { outline: none; }
 }
 
 .wordmark {
-  font: italic 600 clamp(2rem, 3.1vw, 3.5rem)/1 var(--display);
+  font: italic 600 clamp(2rem, min(2.8vw, 4.7svh), 3.25rem)/1 var(--display);
   letter-spacing: -.08em;
   padding-top: .12em;
 }
@@ -113,8 +113,8 @@ main:focus { outline: none; }
   flex-wrap: wrap;
   margin-left: auto;
   gap: 0 clamp(1.5rem, 3.5vw, 4rem);
-  font-size: clamp(1.0625rem, 1.32vw, 1.3125rem);
-  font-weight: 600;
+  font-size: clamp(1.0625rem, 1.24vw, 1.25rem);
+  font-weight: 550;
 }
 
 .site-header [aria-current="page"] {
@@ -153,8 +153,8 @@ main:focus { outline: none; }
 .specialty {
   margin-top: .65rem;
   font-size: clamp(1.1rem, 1.75vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -.025em;
+  font-weight: 600;
+  letter-spacing: -.01em;
   text-wrap: balance;
 }
 
@@ -266,24 +266,24 @@ main:focus { outline: none; }
 }
 
 /* Shared typography and controls on the work pages. */
-.work-page { flex: 1; padding-bottom: 4rem; }
+.work-page { flex: 1; }
 .work-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
-  margin-block: clamp(2.5rem, 3.5vw, 4.5rem) clamp(1.5rem, 2vw, 2.5rem);
+  margin-block: clamp(1.5rem, 4.25svh, 4rem) clamp(.5rem, 1.5svh, 1.5rem);
 }
 
 .page-title {
-  font: 500 clamp(3.25rem, 6.5vw, 8rem)/1 var(--display);
+  font: 500 clamp(3.5rem, min(6vw, 9.25svh), 8rem)/1 var(--display);
   letter-spacing: -.04em;
 }
 
 .work-footer {
   border-top: 1px solid var(--line);
-  padding-block: 1.5rem;
+  padding-block: clamp(.55rem, 1.55svh, 1.5rem);
 }
 
 summary {
@@ -381,16 +381,18 @@ details[open] > summary .disclosure-icon::after { transform: rotate(0); }
 }
 
 @media (max-width: 48rem) {
-  :root { --header-height: 4.5rem; }
-  .work-page { padding-bottom: 2.75rem; }
+  :root { --header-height: 3.5rem; }
   .page-title { font-size: min(13vw, 4rem); }
   .work-heading { margin-block: 1.75rem 1rem; }
 }
 
 @media (orientation: landscape) and (max-height: 48rem) {
-  :root { --header-height: 4.25rem; }
   .profile { padding-block: 2rem; }
   .waterfront { height: clamp(9rem, 28svh, 14rem); }
+}
+
+@media (min-width: 57.01rem) and (max-height: 47rem) {
+  .work-heading { margin-block: 1.25rem .5rem; }
 }
 
 @media (orientation: landscape) and (min-width: 35rem) and (max-height: 32rem) {

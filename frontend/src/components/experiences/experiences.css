@@ -10,8 +10,10 @@
 .experience-list {
   --dates: clamp(14.5rem, 21vw, 28rem);
   --axis: clamp(3.5rem, 6vw, 7rem);
-  --space: clamp(1.5rem, 2vw, 2.75rem);
-  --node-y: calc(var(--space) + clamp(1.75rem, 2.8vw, 3.75rem) * .46);
+  --space: clamp(1.25rem, 4.25svh, 4.25rem);
+  --company-size: clamp(1.65rem, min(2.62vw, 4.35svh), 3.5rem);
+  --node-y: calc(var(--space) + var(--company-size) * .46);
+  padding-block: 1.375rem 1.5rem;
   list-style: none;
 }
 .experience {
@@ -61,15 +63,15 @@
 .experience-heading { grid-column: 3; padding-right: 1.25rem; }
 .company {
   display: block;
-  font: 550 clamp(1.75rem, 2.8vw, 3.75rem)/1.12 var(--display);
+  font: 550 var(--company-size)/1.12 var(--display);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
 .role {
   display: block;
-  margin-top: .25rem;
+  margin-top: .45rem;
   color: var(--muted);
-  font-size: clamp(1.0625rem, 1.35vw, 1.5rem);
+  font-size: clamp(1.0625rem, 1.28vw, 1.45rem);
 }
 .experience .disclosure-icon {
   width: 2.75rem;
@@ -96,7 +98,9 @@
   .experience-list {
     --dates: 0px;
     --axis: 2rem;
+    --space: 1.5rem;
     --node-y: calc(var(--space) + .75rem);
+    padding-top: 0;
   }
   .experience summary {
     grid-template-columns: minmax(0, 1fr) auto;

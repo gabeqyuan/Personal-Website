@@ -34,8 +34,7 @@ function renderExperience({ id, company, title, dates, technologies, bullets }, 
 function Experiences() {
   const list = useRef(null)
   const [allOpen, setAllOpen] = useState(false)
-  const [initialId] = useState(() => window.location.hash.slice(1) ||
-    (window.matchMedia('(min-width: 48.01rem)').matches ? experiences[0]?.id : null))
+  const [initialId] = useState(() => window.location.hash.slice(1))
 
   function syncOpenState() {
     setAllOpen(!list.current.querySelector('details:not([open])'))

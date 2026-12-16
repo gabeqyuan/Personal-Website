@@ -1,6 +1,3 @@
-.project-gallery .work-heading {
-  margin-block: clamp(1.5rem, 3.6svh, 4rem) .5rem;
-}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -29,7 +26,7 @@
 .deck-controls button {
   display: grid;
   place-items: center;
-  width: clamp(2.875rem, 3.9vw, 4rem);
+  width: clamp(2.75rem, 5.4svh, 3.5rem);
   aspect-ratio: 1;
   border: 1px solid var(--accent);
   color: var(--accent);
@@ -49,7 +46,7 @@
   grid-auto-columns: calc((100% + var(--gap)) / var(--visible) - var(--gap) - var(--peek));
   column-gap: var(--gap);
   margin-inline: calc(-1 * var(--inset));
-  padding: .375rem var(--inset) 1.5rem;
+  padding: 0 var(--inset) 1.5rem;
   overflow-x: auto;
   scroll-padding-inline: var(--inset);
   scroll-snap-type: x mandatory;
@@ -90,7 +87,7 @@
   text-align: left;
   background: var(--paper);
   color: var(--muted);
-  font-size: clamp(.9375rem, 3.4cqi, 1.25rem);
+  font-size: clamp(1rem, 2.8cqi, 1.25rem);
   line-height: 1.3;
 }
 .project-period::before {
@@ -142,7 +139,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 2.12;
-  max-height: max(16rem, 32svh);
+  max-height: clamp(10rem, 30svh - 2rem, 27rem);
   object-fit: contain;
 }
 .project[data-project="discoverworldly"] .project-media { background-color: #01162a; }
@@ -170,11 +167,12 @@
 }
 .project-description {
   margin-block: .55rem .6rem;
-  font-size: clamp(1.0625rem, 3.1cqi, 1.375rem);
-  text-wrap: pretty;
+  font-size: clamp(1.0625rem, 2.9cqi, 1.3125rem);
+  line-height: 1.4;
+  text-wrap: balance;
 }
 .project .technologies {
-  font-size: clamp(.975rem, 2.75cqi, 1.2rem);
+  font-size: clamp(1rem, 2.6cqi, 1.2rem);
   overflow-wrap: anywhere;
 }
 .project-links {
@@ -204,6 +202,31 @@
 }
 .project-details .highlights { margin-top: 1rem; }
 
+/* Keep actions at opposite ends of a single row. Open details span the card. */
+@container (min-width: 27rem) {
+  .project-copy {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    padding-block: clamp(1.1rem, 2.8svh, 2rem) .75rem;
+  }
+  .project h2 { font-size: clamp(1.875rem, min(7cqi, 4.9svh), 3.5rem); }
+  .project-links, .project-details {
+    grid-area: 4 / 1;
+    align-self: start;
+    margin: clamp(.35rem, 1.2svh, 1rem) 0 0;
+    padding: 0;
+    border: none;
+  }
+  .project-links { width: fit-content; z-index: 1; }
+  .project-details summary {
+    width: fit-content;
+    margin-left: auto;
+    padding: 0;
+    gap: .35rem;
+    color: var(--accent);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .project-card { transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out; }
   .project-period::before { transition: box-shadow 200ms ease-out, background-color 200ms ease-out; }
@@ -219,6 +242,9 @@
 }
 
 @media (max-width: 79rem) { .deck { --limit: 3; } }
+@media (min-width: 57.01rem) and (max-height: 47rem) {
+  .project-media img { max-height: max(9.5rem, 23svh); }
+}
 @media (max-width: 62rem) { .deck { --limit: 2; } }
 @media (max-width: 42rem) {
   .deck {

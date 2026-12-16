@@ -21,7 +21,7 @@
 .file-name {
   padding: .55em 0;
   text-align: center;
-  font: 500 clamp(.825rem, 1.08vw, 1.125rem)/1.2 ui-monospace, monospace;
+  font: 500 clamp(.875rem, 1.08vw, 1.125rem)/1.2 var(--display);
   color: #e1e6fb;
 }
 /* A football card above the stands. */
@@ -51,7 +51,7 @@
   bottom: 1%;
   right: 5%;
   color: white;
-  font: italic 800 clamp(1.2rem, 3vw, 3.7rem)/1 'DM Sans', sans-serif;
+  font: italic 800 clamp(1.2rem, 3vw, 3.7rem)/1 var(--display);
   letter-spacing: -.06em;
 }
 .stadium, .sound {
@@ -89,7 +89,8 @@
   line-height: 1.1;
 }
 .scoreboard em {
-  font: 700 1.75em/1.1 ui-monospace, monospace;
+  font: 700 1.75em/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -.06em;
   padding: .1em .2em;
   border-radius: .12em;
