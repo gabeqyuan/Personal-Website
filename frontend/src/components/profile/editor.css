@@ -115,7 +115,7 @@
   [data-scene="editor"] { --header-height: clamp(4rem, 9svh, 7rem); }
   [data-scene="editor"] .profile { padding-block: clamp(1rem, 2.5svh, 4rem); }
   [data-scene="editor"] .profile h1 { font-size: clamp(4rem, min(9.2vw, 15.5svh), 14rem); }
-  [data-scene="editor"] .portrait { width: clamp(13.5rem, min(22vw, 33svh), 27rem); }
+  [data-scene="editor"] .portrait { width: clamp(13.5rem, min(22vw, 30.5svh), 27rem); }
 }
 @container (max-width: 44rem) {
   .minimap { display: none; }
@@ -147,17 +147,34 @@
   [data-scene="editor"] .portrait { width: clamp(7.4rem, 15svh, 12rem); }
 }
 
-@media (min-width: 57.01rem) and (min-aspect-ratio: 17/10) {
+/* Scale the introduction with the space above the two-pane editor. */
+@media (min-width: 57.01rem) and (orientation: landscape) {
+  [data-scene="editor"] .profile h1 { font-size: clamp(4rem, min(9.2vw, 16svh - .5rem), 14rem); }
+  [data-scene="editor"] .specialty { margin-top: clamp(0rem, 3svh - 1.6rem, .65rem); line-height: 1.25; }
+  [data-scene="editor"] .bio { margin-top: min(1.25svh, 1rem); line-height: 1.44; }
+  [data-scene="editor"] .profile .contact-links { margin-top: min(2.25svh, 2.75rem); }
+}
+
+@media (min-width: 57.01rem) and (orientation: landscape) and (min-height: 58rem) {
+  [data-scene="editor"] .bio { max-width: 54ch; line-height: 1.5; }
+}
+
+/* Leave room for the wrapped sports entry when switching Python tabs. */
+@media (min-width: 57.01rem) and (orientation: landscape) and (max-height: 65rem) {
   .editor-body { padding-block: .75rem; }
-  [data-scene="editor"] .specialty { margin-top: .3rem; line-height: 1.25; }
-  [data-scene="editor"] .bio { margin-top: .65rem; line-height: 1.44; }
-  [data-scene="editor"] .profile .contact-links { margin-top: 2.8svh; }
 }
 
 @media (min-width: 57.01rem) and (max-height: 50rem) {
-  [data-scene="editor"] .specialty { margin-top: .2rem; line-height: 1.25; }
+  .editor pre { line-height: 1.5; }
+  .editor pre[aria-label="interests.py"] { line-height: 1.32; }
   [data-scene="editor"] .bio { margin-top: .5rem; line-height: 1.42; }
   [data-scene="editor"] .profile .contact-links { margin-top: 2svh; }
+}
+
+/* Match the taller panel when Gabe AI starts expanded on large displays. */
+@media (orientation: landscape) and (min-height: 87.5rem) {
+  .editor-body { padding-block: 2.5rem; }
+  .editor pre { --code-size: clamp(1rem, 2.45cqi, 1.875rem); line-height: 1.8; }
 }
 
 @media (orientation: portrait) and (max-width: 48rem) and (max-height: 58.5rem) {
