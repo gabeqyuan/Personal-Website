@@ -1,71 +1,105 @@
-#chat {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 20px;
+.gabe-ai {
+  --inset: clamp(.9rem, 1.5vw, 1.8rem);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: 3rem minmax(8rem, 1fr) auto;
+  min-width: 0;
+  border-left: 1px solid var(--divider);
+  background: #141e34;
+  line-height: 1.45;
+}
+.chat-header, .gabe-ai form { display: flex; align-items: center; }
+.chat-header {
+  background: var(--bar);
+  border-bottom: 1px solid var(--divider);
+  padding: 0 .55rem 0 var(--inset);
+  color: var(--highlight);
+}
+.chat-header h2 {
+  color: white;
+  font-size: 1.08em;
+  font-weight: 650;
+  margin: 0 auto 0 .55rem;
+}
+.chat-header button, .gabe-ai form button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .6rem;
+}
+.chat-header button { color: #bac5e1; }
+.chat-header button:hover { color: white; background: #26334f; }
+.chat-intro {
+  place-self: center;
+  max-width: 42ch;
+  padding: 1.25rem var(--inset);
+  color: #bdcae8;
+  text-align: center;
+  text-wrap: balance;
+}
+.chat-intro strong {
+  display: block;
+  margin-bottom: .35em;
+  color: #eef1ff;
+  font-size: 1.1em;
+  font-weight: 650;
+}
+.chat-log {
+  position: relative;
+  padding: .8rem var(--inset);
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  scrollbar-color: #636f8d transparent;
+  scrollbar-width: thin;
+}
+.chat-log strong { color: var(--highlight); margin-right: .35em; }
+.chat-log > div + div, .chat-log > div + p { margin-top: .9rem; }
+.chat-question { color: #bdcae8; margin-bottom: .45rem; }
+.chat-question::before { content: '› '; color: var(--highlight); }
+.gabe-ai.expanded { min-height: min(36rem, 78svh); }
+.gabe-ai form {
+  gap: .5rem;
+  padding: .22rem .22rem .22rem .9rem;
+  background: #212d47;
+  margin: 0 var(--inset) 1rem;
+  border: 1px solid #556488;
+  border-radius: .8rem;
+}
+.gabe-ai form:focus-within { border-color: var(--highlight); }
+.gabe-ai input {
+  flex: 1;
+  min-width: 0;
+  color: white;
+  font: inherit;
+  background: transparent;
+  border: none;
+}
+.gabe-ai input:focus-visible { outline: none; }
+.gabe-ai input::placeholder { color: #b8c4e0; }
+.gabe-ai form button { background: var(--highlight); color: #111c31; }
+.gabe-ai form button:hover { background: white; }
+.gabe-ai form button:disabled { background: #42506f; color: #dce3f8; cursor: default; }
+@media (max-width: 57rem) {
+  .gabe-ai {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-rows: 3rem minmax(12em, 1fr) auto;
+    border: none;
+  }
+  .chat-header { background: var(--panel); }
+  .chat-header h2 { font-size: 1rem; }
+  .chat-header h2 span { display: none; }
+  .chat-header h2::before { content: 'Conversation'; }
+  .chat-intro { padding-block: .8rem; }
+  .gabe-ai[data-empty="true"] { grid-template-rows: 1fr auto; }
+  .gabe-ai[data-empty="true"] .chat-header { display: none; }
 }
 
-.chatbox {
-    position: relative;
-    width: 100%;
-}
-
-.x {
-    position: absolute;
-    top: -25px;
-    right: -10px;
-    font-size: 0.8rem;
-    padding: 2px 5px;
-    border-radius: 50%;
-    border-width: 0.2rem;
-}
-
-.chatbot-response {
-    width: 50%;
-    margin-right: auto;
-    background-color: #dedede;
-    padding: 10px;
-    border-radius: 5px;
-}
-
-.user-message {
-    width: 50%;
-    margin-left: auto;
-    background-color: #333;
-    color: #fff;
-    padding: 10px;
-    border-radius: 5px;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-input[type="text"] {
-    width: 100%;
-    max-width: 400px;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 2px solid #dedede;
-    border-radius: 5px;
-    background-color: #fff;
-    color: #333;
-}
-
-input[type="text"]:focus {
-    outline: none;
-    border: 2px solid #333;
-}
-
-.x {
-    position: absolute;
-    top: -25px;
-    right: -10px;
-    font-size: 0.8rem;
-    padding: 2px 5px;
-    border-radius: 50%;
-    border-width: 0.2rem;
+@media (orientation: portrait) and (max-height: 47.5rem) {
+  .gabe-ai[data-empty="true"] form { margin-bottom: .75rem; }
 }

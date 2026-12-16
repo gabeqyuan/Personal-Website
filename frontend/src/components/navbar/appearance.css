@@ -1,0 +1,95 @@
+.appearance-controls { display: flex; align-items: center; gap: .625rem; }
+.mode-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--accent);
+  border-radius: 50%;
+}
+.mode-toggle:hover { background: var(--tint); }
+.picker { position: relative; z-index: 2; }
+.picker summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 0 .95rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.picker[open] summary, .picker summary:hover { background: var(--tint); }
+.style-menu {
+  position: absolute;
+  top: calc(100% + .6rem);
+  right: 0;
+  width: min(17rem, 92vw);
+  max-height: calc(100dvh - var(--header-height) - 1rem);
+  overflow: auto;
+  padding: .95rem;
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: .9rem;
+  box-shadow: 0 1rem 3rem #0e194520;
+}
+.style-menu fieldset { border: 0; margin-top: 1rem; }
+.style-menu legend {
+  color: var(--muted);
+  font-size: .925rem;
+  font-weight: 650;
+  margin: 0 .6rem .35rem;
+}
+.style-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .5rem .6rem;
+  gap: .75rem;
+  font-weight: 550;
+  border-radius: .45rem;
+}
+.style-menu fieldset button:is(:hover, [aria-pressed="true"]) { background: var(--tint); color: var(--accent); }
+.style-menu fieldset [aria-pressed="true"]::after {
+  content: '';
+  width: .65rem;
+  height: .3rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  margin-left: auto;
+}
+.mode-options {
+  display: flex;
+  gap: .25rem;
+  background: var(--tint);
+  padding: .25rem;
+  border-radius: .7rem;
+}
+.mode-options button { justify-content: center; gap: .5rem; color: var(--muted); }
+.mode-options button:hover { color: var(--accent); }
+.mode-options [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #00112e26;
+}
+.swatch {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--paper) 50%, var(--accent) 50%);
+  border: 1px solid var(--line);
+}
+@media (max-width: 40rem) {
+  .appearance-controls { gap: 0; }
+  .picker summary { padding: 0; border-color: transparent; }
+  .picker summary span { display: none; }
+}
+@media (max-width: 27rem) {
+  .mode-toggle { display: none; }
+}

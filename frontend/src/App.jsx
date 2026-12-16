@@ -1,77 +1,80 @@
+import { useEffect, useState, useContext } from 'react'
 import Navbar from './components/navbar/navbar'
-import Profile from './components/profile/profile'
-import About from './components/about/about'
-import Projects from './components/projects/projects'
-import Experiences from './components/experiences/experiences'
-import Chat from './components/chat/chat'
+import { ContactLinks } from './components/profile/profile'
+import { experiences } from './experience'
+import { currentPage } from './pages'
+import { Appearance, readAppearance, withAppearance } from './appearance'
 import './App.css'
 
-function App() {
-  return (
-    <>
-      <Navbar/>
-      <Profile/>
-      <Chat/>
-      <About/>
-      <div id="projects">
-        <h2>Projects</h2>
-        <Projects 
-        name="DiscoverWorldly" 
-        description={
-        <>
-        Developed an interactive music discovery platform that allows users to explore global listening trends by selecting
-regions on a 3D globe using <b>MapBox API</b> and previewing top tracks.
-Integrated <b>Google Gemini API</b> to power a Tinder-style recommendation engine, analyzing user swipe
-interactions to generate and save curated 15-song playlists directly to their Spotify library using the <b>Spotify API</b>.
-Implemented <b>secure user authentication</b> via <b>Spotify OAuth</b> to manage sessions and personalize data access,
-shipping the full-stack application within a 24-hour hackathon timeframe.
-        </>
-        } 
-        github="https://github.com/gabeqyuan/discover-worldly"
-      />
-        <Projects 
-        name="Patriots Win Predictor" 
-        description={
-        <>
-        Built an <b>ML-powered game outcome predictor</b> using historical NFL data.  
-        Designed full-stack system with <b>Flask</b> backend, <b>PyTorch</b> model, and <b>React + Tailwind</b> frontend.  
-        Visualized 2025 Patriots schedule with <b>dynamic win probability predictions</b>.
-        </>
-        } 
-        github="https://github.com/gabeqyuan/patriots-win-predictor"
-      />
-        <Projects 
-        name="Personalized AI Chatbot" 
-        description={
-          <>
-            <b>Integrated AI Chatbot</b> into Personal Portfolio Website using <b>Google Gemini API</b> and <b>MongoDB</b>
-          </>
-        } 
-        github="https://github.com/gabeqyuan/Personal-Website"
-        />
+function followAnchor() {
+  const id = window.location.hash.slice(1)
+  if (!id) return
 
-      </div>
+  // Bookmarks from the single-page portfolio now lead to the dedicated pages.
+  if (currentPage?.href === '/') {
+    if (id === 'exp' || id === 'projects') {
+      window.location.replace(withAppearance(id === 'exp' ? '/experience' : '/projects', readAppearance()))
+      return
+    }
+    if (experiences.some(experience => experience.id === id)) {
+      window.location.replace(withAppearance(`/experience#${id}`, readAppearance()))
+      return
+    }
+  }
 
-      
-      <div id="exp">
-        <h2>Experiences</h2>
-        <Experiences title="Software Engineering Intern" info="Harvard Medical School and Massachusetts General Hospital" dates="June 2022 – August 2023" bullets={[
-          'Reduced computation time for brain cancer imaging data by 100× (22 minutes → 13 seconds) by migrating MATLAB maximum likelihood algorithms to PyTorch with GPU acceleration and vectorized matrix operations', 
-          'Enabled efficient processing of 15M+ imaging events by implementing scalable, optimized matrix operations',
-          'Supported faster examination across 625+ imaging files by building a configurable reconstruction pipeline'
-          ]}/>
-      
-        <Experiences title="Summer Analyst Intern" info="American Express Global Business Travel" dates="June 2022 – August 2023" bullets={[
-          'Improved candidate experience by remodeling the company’s careers website', 
-          'Spearheaded a cross-functional initiative to revamp key aspects impacting employee experience and brand image, culminating in a proposal presented to and adopted by the HR Leadership Team including the CEO & CPO',
-          'Ensured fair compensation distribution after acquisition by restructuring company job architecture'
-          ]}/>
-      </div>
-
-
-    </>
-  )
+  const target = document.getElementById(id)
+  if (target instanceof HTMLDetailsElement) target.open = true
+  target?.scrollIntoView()
 }
 
+function PageNotFound() {
+  const appearance = useContext(Appearance)
+  return <p>Check the address or <a href={withAppearance('/', appearance)}>go back home</a>.</p>
+}
+
+function App() {
+  const [appearance, setAppearance] = useState(readAppearance)
+  const Page = currentPage?.component ?? PageNotFound
+  const title = currentPage?.label ?? 'Page not found'
+  const isHome = currentPage?.href === '/'
+
+  function changeAppearance(update) {
+    const next = { ...appearance, ...update }
+    window.history.replaceState(null, '', withAppearance(window.location.href, next))
+    setAppearance(next)
+  }
+
+  useEffect(() => {
+    const sync = () => setAppearance(readAppearance())
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
+  useEffect(() => {
+    document.title = isHome ? 'Gabriel Yuan' : `${title} | Gabriel Yuan`
+    followAnchor()
+    window.addEventListener('hashchange', followAnchor)
+    return () => window.removeEventListener('hashchange', followAnchor)
+  }, [isHome, title])
+
+  return (
+    <Appearance.Provider value={{ ...appearance, isHome, changeAppearance }}>
+      <div className="site" data-mode={appearance.mode} data-palette={appearance.palette}
+        data-scene={isHome ? appearance.scene : undefined}>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Navbar />
+        <main id="main" className={isHome ? 'home-page' : 'work-page page-width'} tabIndex={-1}>
+          {!currentPage && <h1 className="page-title">{title}</h1>}
+          <Page />
+        </main>
+        {!isHome && (
+          <footer className="work-footer page-width">
+            <ContactLinks />
+          </footer>
+        )}
+      </div>
+    </Appearance.Provider>
+  )
+}
 
 export default App

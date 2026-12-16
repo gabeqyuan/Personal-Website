@@ -1,0 +1,151 @@
+/* Portrait treatments share the same crop and original photograph. */
+.site:not([data-scene="boston"]) .photo-print { mask: none; padding: 0; }
+.site:not([data-scene="boston"]) .portrait::before { display: none; }
+[data-scene="editor"] {
+  background-image: radial-gradient(color-mix(in srgb, var(--line) 55%, transparent) .8px, transparent 1px);
+  background-size: 22px 22px;
+}
+[data-scene="editor"] .portrait {
+  transform: rotate(3deg);
+  border-radius: .8rem;
+  background: #18223c;
+  padding: 0 .5rem .5rem;
+  box-shadow: 0 1rem 1.75rem #14213e24;
+}
+[data-mode="dark"][data-scene="editor"] :is(.portrait, .editor) {
+  outline: 1px solid var(--line);
+  box-shadow: 0 1rem 2rem #050e204d;
+}
+[data-mode="dark"][data-scene="editor"] .portrait { background: var(--surface); }
+[data-scene="editor"] .photo-print { transform: none; overflow: hidden; border-radius: .45rem; }
+.file-name {
+  padding: .55em 0;
+  text-align: center;
+  font: 500 clamp(.825rem, 1.08vw, 1.125rem)/1.2 ui-monospace, monospace;
+  color: #e1e6fb;
+}
+/* A football card above the stands. */
+[data-scene="scoreboard"] .portrait {
+  transform: rotate(-5deg);
+  padding: 3%;
+  background: var(--deep);
+  border-radius: .65rem;
+  box-shadow: 0 .75rem 2rem #17234733;
+}
+[data-scene="scoreboard"] .photo-print {
+  transform: none;
+  border: .25rem solid var(--paper);
+  border-radius: .25rem;
+}
+[data-scene="scoreboard"] .portrait::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 20%;
+  border-radius: 0 0 .6rem .6rem;
+  background: linear-gradient(168deg, transparent 45%, var(--tint) 46% 51%, var(--accent) 52% 59%, var(--deep) 60%);
+}
+.jersey {
+  position: absolute;
+  z-index: 1;
+  bottom: 1%;
+  right: 5%;
+  color: white;
+  font: italic 800 clamp(1.2rem, 3vw, 3.7rem)/1 'DM Sans', sans-serif;
+  letter-spacing: -.06em;
+}
+.stadium, .sound {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(13rem, min(23vw, 32svh), 32rem);
+  color: var(--accent);
+  overflow: hidden;
+}
+.stadium svg, .sound svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scoreboard {
+  position: relative;
+  display: grid;
+  gap: .25em;
+  margin-bottom: 5%;
+  padding: .8em 2em;
+  text-align: center;
+  font-weight: 650;
+  font-size: clamp(1rem, 1.4vw, 1.65rem);
+  text-decoration: none;
+  background: var(--deep);
+  color: white;
+  border-radius: .35rem;
+  outline: .1em solid var(--paper);
+  outline-offset: -.4em;
+  box-shadow: 0 .25em 0 var(--accent);
+}
+.scoreboard:hover, .scoreboard:focus-visible { background: var(--accent); color: var(--on-accent); text-decoration: underline; }
+.scoreboard strong {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-size: 1.25em;
+  line-height: 1.1;
+}
+.scoreboard em {
+  font: 700 1.75em/1.1 ui-monospace, monospace;
+  letter-spacing: -.06em;
+  padding: .1em .2em;
+  border-radius: .12em;
+  color: #ffe0a8;
+  background: #0d1427;
+}
+.scoreboard small { font-size: .85em; font-weight: 500; }
+
+[data-scene="music"] .home-page { overflow-x: clip; }
+
+/* The record slides out of the sleeve on hover. */
+[data-scene="music"] .portrait { transform: translateX(-21%) rotate(-5deg); }
+[data-scene="music"] .photo-print {
+  box-shadow: 0 1rem 2.25rem #18224240;
+  transform: none;
+  border: .5rem solid var(--surface);
+}
+[data-scene="music"] .photo-print img { aspect-ratio: 1; }
+.vinyl {
+  position: absolute;
+  top: 1%;
+  left: 43%;
+  width: 98%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: .25rem .6rem 1.5rem #1c224632;
+  background:
+    radial-gradient(circle, #141927 1.5%, var(--tint) 2% 7%, var(--accent) 7.5% 22%, var(--tint) 22.5% 24%, transparent 24.5%),
+    repeating-radial-gradient(circle, #0004 0 1px, transparent 1.5px 3px),
+    conic-gradient(from 25deg, #131525, #50516a 10%, #0f111e 20% 45%, #53546b 58%, #12121c 64%, #161624);
+}
+.sound { align-items: start; }
+.sound a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: .65em;
+  gap: .45em;
+  min-height: 2.75rem;
+  font-size: clamp(1.1rem, 1.6vw, 2rem);
+  font-weight: 650;
+  text-decoration: none;
+}
+.sound a:hover { text-decoration: underline; }
+.sound a span { font-size: 1.7em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vinyl { transition: transform .5s ease-out; }
+  .portrait:hover .vinyl { transform: translateX(4%) rotate(50deg); }
+}
+@media (max-width: 48rem), (orientation: portrait) {
+  .stadium, .sound { height: clamp(10.5rem, 34vw, 15rem); }
+  .stadium svg { width: 135%; left: -17.5%; height: 77%; top: 23%; }
+  .scoreboard { padding: .55em 1.1em; font-size: clamp(.875rem, 3.8vw, 1rem); margin-bottom: 10%; }
+  .scoreboard strong { font-size: 1em; }
+  .scoreboard small { font-size: .9em; }
+  .sound svg { height: 76%; top: 24%; }
+  .sound a { margin-top: 0; }
+  [data-scene="music"] .portrait { width: min(48vw, 28svh); }
+}

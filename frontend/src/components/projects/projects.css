@@ -1,23 +1,251 @@
-.github {
-    border-width: 0.15rem;
-    padding: 0.3rem 0.6rem;
-    font-size: 16px;
+.project-gallery .work-heading {
+  margin-block: clamp(1.5rem, 3.6svh, 4rem) .5rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.deck-controls {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.position {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 3.2em;
+  text-align: center;
+  margin-right: .65rem;
+  font-size: 1.1em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.position .digit { min-width: 1ch; }
+.position span[aria-hidden] { margin-inline: .35em; color: var(--muted); font-weight: 400; }
+.deck-controls button {
+  display: grid;
+  place-items: center;
+  width: clamp(2.875rem, 3.9vw, 4rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 50%;
+}
+.deck-controls button:is(:hover, :focus-visible) { background: var(--accent); color: var(--on-accent); }
+
+.deck {
+  --limit: 4;
+  --visible: min(var(--limit), var(--count));
+  --gap: clamp(1.25rem, 2vw, 2.5rem);
+  --inset: 1rem;
+  --peek: 0px;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--gap)) / var(--visible) - var(--gap) - var(--peek));
+  column-gap: var(--gap);
+  margin-inline: calc(-1 * var(--inset));
+  padding: .375rem var(--inset) 1.5rem;
+  overflow-x: auto;
+  scroll-padding-inline: var(--inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.deck::-webkit-scrollbar { display: none; }
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  container-type: inline-size;
+  scroll-snap-align: start;
+  min-width: 0;
 }
 
-.project button {
-    padding-left: 0.5rem;
+/* The rule continues across the gap between consecutive dates. */
+.project::before {
+  content: '';
+  position: absolute;
+  top: calc(1.375rem - 1px);
+  left: 0;
+  right: calc(-1 * var(--gap));
+  height: 2px;
+  background: var(--line);
+}
+.project:last-child::before { right: 0; }
+.project .project-period {
+  --offset: clamp(1.25rem, 4.5cqi, 2rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 .7rem calc(var(--offset) - .5rem);
+  min-height: 2.75rem;
+  max-width: calc(100% - var(--offset));
+  padding: 0 1rem 0 .5rem;
+  text-align: left;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: clamp(.9375rem, 3.4cqi, 1.25rem);
+  line-height: 1.3;
+}
+.project-period::before {
+  content: '';
+  flex: 0 0 auto;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background-color: var(--paper);
+}
+.project-period::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + .5rem);
+  bottom: -.7rem;
+  left: calc(1rem - 1px);
+  width: 2px;
+  background: var(--line);
+}
+.current .project-period, .project-period:hover { color: var(--accent); }
+.current .project-period::before {
+  background-color: var(--accent);
+  box-shadow: 0 0 0 .2rem var(--paper), 0 0 0 .3rem var(--accent);
+}
+.current .project-period::after { background: var(--accent); }
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  box-shadow: 0 .6rem 1rem -.6rem #1a2c521c;
+  overflow: hidden;
+}
+/* Align actions across the row without stretching closed cards when another opens. */
+.deck:not(:has(details[open])) .project-card { flex: 1; }
+.current .project-card { border-color: var(--accent); }
+.project-media {
+  position: relative;
+  overflow: hidden;
+  background-color: #142034;
+}
+.project:not(:only-child) .project-media { cursor: grab; user-select: none; }
+.project:not(:only-child) .project-media:active { cursor: grabbing; }
+.project-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.12;
+  max-height: max(16rem, 32svh);
+  object-fit: contain;
+}
+.project[data-project="discoverworldly"] .project-media { background-color: #01162a; }
+.project-media figcaption {
+  position: absolute;
+  bottom: .25rem;
+  right: .5rem;
+  color: white;
+  background-color: #142034;
+  font-size: clamp(.75rem, 2.5cqi, .875rem);
+  padding-inline: .25rem;
+}
+.project-copy {
+  --pad: clamp(1rem, 4.5cqi, 2rem);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad) var(--pad) .875rem;
+}
+.project h2 {
+  font: 550 clamp(1.625rem, 8cqi, 3.5rem)/1.06 var(--display);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.project-description {
+  margin-block: .55rem .6rem;
+  font-size: clamp(1.0625rem, 3.1cqi, 1.375rem);
+  text-wrap: pretty;
+}
+.project .technologies {
+  font-size: clamp(.975rem, 2.75cqi, 1.2rem);
+  overflow-wrap: anywhere;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.4rem;
+  margin-block: auto .75rem;
+  padding-top: .5rem;
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  color: var(--accent);
+  font-weight: 650;
+  min-height: 2.75rem;
+}
+.project-links a:hover { color: var(--ink); }
+.project-details { border-top: 1px solid var(--line); }
+.project-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding-top: .75rem;
+  font-weight: 600;
+}
+.project-details .highlights { margin-top: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card { transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out; }
+  .project-period::before { transition: box-shadow 200ms ease-out, background-color 200ms ease-out; }
+  .project-media img, .project-links a span { transition: transform 300ms ease-out; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project:hover .project-card {
+    transform: translateY(-.25rem);
+    box-shadow: 0 .85rem 1.2rem -.6rem #1a2c522a;
+  }
+  .project:hover .project-media img { transform: scale(1.033); }
+  .project-links a:hover span { transform: translate(2px, -3px); }
 }
 
-.project button:hover {
-    color: #333;
+@media (max-width: 79rem) { .deck { --limit: 3; } }
+@media (max-width: 62rem) { .deck { --limit: 2; } }
+@media (max-width: 42rem) {
+  .deck {
+    --limit: 1;
+    --gap: .875rem;
+    --inset: var(--gutter);
+  }
+  .deck:has(.project + .project) { --peek: max(0px, 1.875rem - var(--gutter)); }
+  .project { scroll-snap-align: center; }
 }
-
-button:hover .github-inline {
-    filter: invert(0);
+@container (max-width: 24rem) {
+  .project .project-period { gap: .75rem; padding-right: .625rem; }
+  .project h2 { font-size: max(1.625rem, 8.9cqi); }
+  .project-card { border-radius: 1rem; }
+  .project-media img { aspect-ratio: 16 / 9; }
+  .project-links { font-size: 1rem; gap: .25rem 1rem; }
+  .project-details { font-size: 1.0625rem; }
 }
-
-.github-inline {
-    margin-bottom: -3.5px;
-    margin-right: 1px;
-    filter: invert(1);
+@container (max-width: 18rem) {
+  .project .project-period { --offset: 1rem; font-size: .875rem; gap: .65rem; }
+}
+@media (max-width: 32rem) {
+  .deck-controls { gap: .45rem; }
+  .position { min-width: 2.3em; font-size: 1rem; margin-right: .15rem; }
+  .position span[aria-hidden] { margin-inline: .18em; }
+}
+@media (max-width: 22rem) {
+  .deck-controls { gap: .3rem; }
+  .deck-controls button { width: 2.75rem; }
 }
