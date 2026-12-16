@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 import mongoose from 'mongoose'
-import { createModel, chatReply } from '../lib/gabe.mjs'
+import { createModel, chatReply } from '../lib/gabe.cjs'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',

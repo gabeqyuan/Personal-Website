@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { loadEnv } from 'vite'
-import { chatReply, createModel } from '../netlify/lib/gabe.mjs'
+import { chatReply, createModel } from '../netlify/lib/gabe.cjs'
 
 // Vite doesn't run Netlify Functions. Keep the same endpoint and prompt locally,
 // resolving the SDK from either of the project's existing server installs.
