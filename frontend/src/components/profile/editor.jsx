@@ -10,6 +10,7 @@ const files = {
     <>    language = <em>&quot;Python, Java, TypeScript, Go, JavaScript&quot;</em></>,
     <>    focus = <em>&quot;Software Engineering, Machine Learning&quot;</em></>,
     <>    exploring = <em>&quot;iOS development&quot;</em></>,
+    <>    looking for = <em>&quot;Internships&quot;</em></>,
   ],
   'interests.py': [
     <><b>def</b> <i>after_hours</i>():</>,
