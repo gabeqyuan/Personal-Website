@@ -7,6 +7,7 @@
   min-width: 0;
   border-left: 1px solid var(--divider);
   background: #141e34;
+  font-size: clamp(.875rem, 1vw, 1.0625rem);
   line-height: 1.5;
 }
 .chat-header, .gabe-ai form { display: flex; align-items: center; }
@@ -33,7 +34,7 @@
 .chat-header button:hover { color: white; background: #26334f; }
 .chat-intro {
   place-self: center;
-  max-width: 40ch;
+  max-width: 50ch;
   padding: 1.25rem var(--inset);
   color: #bdcae8;
   text-align: center;
@@ -59,7 +60,7 @@
 }
 .chat-log strong { color: var(--highlight); margin-right: .35em; }
 .chat-log > div + div, .chat-log > div + p { margin-top: .9rem; }
-.chat-question { color: #bdcae8; margin-bottom: .65em; font-style: italic; }
+.chat-question { color: #bdcae8; margin-bottom: .65em; }
 .chat-question::before { content: '› '; color: var(--highlight); }
 .gabe-ai.expanded { min-height: min(36rem, 78svh); }
 .gabe-ai form {
@@ -85,7 +86,7 @@
 .gabe-ai form button:hover { background: white; }
 .gabe-ai form button:disabled { background: #42506f; color: #dce3f8; cursor: default; }
 @media (min-width: 57.01rem) and (max-height: 51rem) {
-  .chat-log { font-size: .9375rem; line-height: 1.44; padding-block: .75em; }
+  .chat-log { font-size: clamp(.8125rem, 1.75svh, 1em); line-height: 1.4; padding-block: .65em; }
 }
 @media (max-width: 57rem) {
   .gabe-ai {
@@ -99,6 +100,8 @@
   .chat-header h2 span { display: none; }
   .chat-header h2::before { content: 'Conversation'; }
   .chat-intro { padding-block: .8rem; }
+  .gabe-ai input { font-size: 1rem; }
+  .gabe-ai input::placeholder { font-size: clamp(.8125rem, 4vw, 1rem); }
   .gabe-ai[data-empty="true"] { grid-template-rows: 1fr auto; }
   .gabe-ai[data-empty="true"] .chat-header { display: none; }
 }

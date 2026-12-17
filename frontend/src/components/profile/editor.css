@@ -17,12 +17,12 @@
   background: var(--panel);
   color: #eef1ff;
   box-shadow: 0 .8rem 2rem -.5rem #17234438;
+  font-family: var(--editor-font);
   font-size: clamp(1rem, 1.06vw, 1.2rem);
   font-variant-numeric: tabular-nums lining-nums;
 }
 .editor :focus-visible { outline-color: var(--highlight); outline-offset: -3px; }
 .editor-bar, .editor-status {
-  font-family: var(--editor-font);
   display: flex;
   align-items: center;
 }
@@ -130,7 +130,7 @@
   }
   .editor-bar button { flex: 1; padding-inline: .15rem; font-size: clamp(.8rem, 3.7vw, 1rem); }
   .window-dots, .editor-bar button span { display: none; }
-  .editor-bar .chat-tab { display: block; font-family: var(--display); font-weight: 650; font-size: 1rem; }
+  .editor-bar .chat-tab { display: block; font-weight: 650; font-size: 1rem; }
   .editor[data-chat="true"] .editor-body, .editor[data-chat="false"] .gabe-ai { display: none; }
   .editor-body { padding: 1rem clamp(.35rem, calc(7vw - 1rem), 1.25rem); }
   .editor pre { --number-gap: .55em; --code-size: clamp(.9rem, 4.45cqi, 1.125rem); }
